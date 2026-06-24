@@ -12,9 +12,12 @@
     />
   </head>
   <body>
-    <div class="announcement-banner">
-  📢 Activity registration is open until the end of the month. Don't lose your spot!
-    </div>
+    <section id="announcement-banner" class="announcement-banner hidden" aria-live="polite">
+      <div class="announcement-banner-inner">
+        <h3>School Announcements</h3>
+        <div id="announcement-items" class="announcement-items"></div>
+      </div>
+    </section>
     <header>
       <h1>Mergington High School</h1>
       <h2>Extracurricular Activities</h2>
@@ -26,6 +29,10 @@
           </button>
           <div id="user-info" class="hidden">
             <span id="display-name"></span>
+            <button id="manage-announcements-button" class="icon-button" aria-label="Manage announcements">
+              <span aria-hidden="true">📣</span>
+              <span>Announcements</span>
+            </button>
             <button id="logout-button">Logout</button>
           </div>
         </div>
@@ -134,6 +141,53 @@
           <button type="submit">Login</button>
         </form>
         <div id="login-message" class="hidden message"></div>
+      </div>
+    </div>
+
+    <div id="announcements-modal" class="modal hidden" aria-modal="true" role="dialog" aria-labelledby="announcements-modal-title">
+      <div class="modal-content announcements-modal-content">
+        <button class="close-announcements-modal icon-dismiss" aria-label="Close announcement manager">&times;</button>
+        <div class="announcements-modal-header">
+          <h3 id="announcements-modal-title">Manage Announcements</h3>
+          <p>Create, edit, and remove school-wide announcements.</p>
+        </div>
+
+        <div class="announcements-layout">
+          <section class="announcements-list-panel">
+            <h4>Existing Announcements</h4>
+            <div id="announcements-list" class="announcements-list"></div>
+          </section>
+
+          <section class="announcements-form-panel">
+            <h4 id="announcement-form-title">Add Announcement</h4>
+            <form id="announcement-form">
+              <input type="hidden" id="announcement-id" />
+              <div class="form-group">
+                <label for="announcement-title">Title:</label>
+                <input type="text" id="announcement-title" maxlength="120" required placeholder="e.g., Club Fair Next Week" />
+              </div>
+              <div class="form-group">
+                <label for="announcement-message">Message:</label>
+                <textarea id="announcement-message" rows="4" maxlength="500" required placeholder="Write the details students should see."></textarea>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="announcement-start">Start Date (Optional):</label>
+                  <input type="date" id="announcement-start" />
+                </div>
+                <div class="form-group">
+                  <label for="announcement-expire">Expiration Date:</label>
+                  <input type="date" id="announcement-expire" required />
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="button" id="announcement-cancel" class="secondary-button hidden">Cancel Edit</button>
+                <button type="submit" id="announcement-submit">Save Announcement</button>
+              </div>
+            </form>
+            <div id="announcement-form-message" class="hidden message"></div>
+          </section>
+        </div>
       </div>
     </div>
 
